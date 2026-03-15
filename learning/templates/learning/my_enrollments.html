@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Enrollments</h2>
+
+<ul class="list">
+  {% for e in enrollments %}
+    <li class="card">
+      <h3>{{ e.course.title }}</h3>
+      <p><b>Instructor:</b> {{ e.course.instructor }}</p>
+      <p class="muted">Enrolled on: {{ e.enrolled_at }}</p>
+    </li>
+  {% empty %}
+    <li>You have not enrolled in any course.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
